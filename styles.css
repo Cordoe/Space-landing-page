@@ -364,3 +364,48 @@ form textarea {
     }
 }
 
+/* CSS to fix the Responsive HTML Code */
+/* Visit page layout and scrolling */
+.visit-slide {
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 36px;
+    padding-bottom: 36px;
+}
+
+.visit-inner {
+    align-items: start;
+    margin: auto;
+    width: 100%;
+}
+
+/* Mobile Visit page */
+@media (max-width: 820px) {
+    .visit-slide {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 22px 5vw 36px;
+    }
+
+    .visit-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .visit-slide {
+        padding: 18px 16px 32px;
+    }
+
+    .visit-inner {
+        gap: 24px;
+    }
+
+    .visit-inner form {
+        padding: 20px;
+    }
+}
