@@ -45,25 +45,57 @@
    <div class="ev"><div class="d">[DATE]</div><div class="t">[Event name three]<small>[Time] · [Room / online]</small></div><button onclick="ask('How do I register for an event?')">How to register</button></div>
   </div></div></section>
 
- <section class="slide light"><div class="inner">
-  <div><div class="eyebrow">VISIT US</div><h2>Come in. It’s free.</h2>
-   <div class="card"><dl>
-    <div class="r"><dt>Opening hours</dt><dd>Mon–Sat, 9:00–17:00 (closed on Kenyan holidays)</dd></div>
-    <div class="r"><dt>Location</dt><dd>Kenya National Library Service, Maktaba Kuu, Nairobi</dd></div>
-    <div class="r"><dt>Cost</dt><dd>Free to join</dd></div></dl></div></div>
-  <div><div class="eyebrow">JOIN IN 3 STEPS</div>
-   <div class="steps" style="margin-top:14px">
-    <div class="step"><span>1</span><div><b>Visit or message us</b>Drop in during opening hours or send a message.</div></div>
-    <div class="step"><span>2</span><div><b>Register</b>Fill in a short form with our team.</div></div>
-    <div class="step"><span>3</span><div><b>Start exploring</b>Join a program, event or just use the space.</div></div>
-   </div></div></div></section>
+ <section class="slide light vx" id="visit"><div class="vx-wrap">
+  <div class="vx-left">
+   <div class="eyebrow rv">VISIT US</div>
+   <h2 class="rv" style="--d:.06s">Come in. <em>It’s free.</em></h2>
+   <p class="rv vx-lead" style="--d:.12s">Six American Spaces across Kenya, one open door. Pick a space to see where it is and when to drop by.</p>
+   <div class="vx-chips rv" style="--d:.18s" role="tablist" aria-label="Choose an American Space" id="vxChips"></div>
+   <article class="vx-card rv" style="--d:.24s" id="vxCard" aria-live="polite">
+    <div class="vx-top"><div><span class="vx-city" id="vxCity"></span><h3 id="vxName"></h3></div><span class="vx-status" id="vxStatus"></span></div>
+    <ul class="vx-info">
+     <li><span class="ic">◷</span><div><small>Opening hours</small><b id="vxHours"></b></div></li>
+     <li><span class="ic">⌖</span><div><small>Address</small><b id="vxAddr"></b></div></li>
+     <li><span class="ic">★</span><div><small>Entry</small><b>Free · Walk-ins welcome</b></div></li>
+    </ul>
+    <div class="vx-actions"><a class="btn" id="vxDir" target="_blank" rel="noopener">Get directions ↗</a><a class="btn o" id="vxCall">Call the space</a></div>
+   </article>
+  </div>
+  <div class="vx-right">
+   <div class="vx-map rv" style="--d:.15s"><iframe id="vxMap" title="Map of the selected American Space" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><span class="vx-pin" id="vxPin"></span><div class="flag"></div></div>
+   <div class="vx-steps rv" style="--d:.3s">
+    <div class="eyebrow">JOIN IN 3 STEPS</div>
+    <ol><li><span>1</span><b>Visit or message us</b><small>Drop in during opening hours.</small></li><li><span>2</span><b>Register</b><small>A short form with our team.</small></li><li><span>3</span><b>Start exploring</b><small>Programs, events or the space.</small></li></ol>
+   </div>
+  </div>
+ </div></section>
 
- <section class="slide dark"><div class="inner">
-  <div><div class="eyebrow">CONTACT</div><h2>Say hello</h2>
-   <p>Send us a message, or ask our assistant for a quick answer any time.</p>
-   <p style="line-height:1.9">[Email address]<br>[Phone / WhatsApp]<br>[Social media handles]</p>
-   <button class="btn w" onclick="chat(1)">Open the chatbot</button></div>
-  <form onsubmit="return false"><label>Your name</label><input><label>Email</label><input type="email"><label>Message</label><textarea></textarea><button class="btn" id="sendmsg">Send message</button></form>
+ <section class="slide dark cx" id="contact"><div class="cx-wrap">
+  <div class="cx-left">
+   <div class="eyebrow rv">CONTACT</div>
+   <h2 class="rv" style="--d:.06s">Say <em>hello.</em></h2>
+   <p class="rv" style="--d:.12s">Reach American Corner Mtaani directly, or any American Space in Kenya.</p>
+   <div class="cx-quick rv" style="--d:.18s">
+    <a class="qa" href="tel:+254202739893"><span>☎</span><small>Call</small><b>+254 20 273 9893</b></a>
+    <a class="qa" href="mailto:corporatecommunications@knls.ac.ke"><span>✉</span><small>Email</small><b>KNLS team</b></a>
+    <a class="qa" href="https://www.facebook.com/p/American-Corner-Mtaani-61565093887159/" target="_blank" rel="noopener"><span>f</span><small>Follow</small><b>Facebook</b></a>
+   </div>
+   <div class="cx-dir rv" style="--d:.26s">
+    <div class="cx-dirhead"><span class="eyebrow">ALL SPACES IN KENYA</span><div><button class="cx-arw" id="cxPrev" aria-label="Previous space">‹</button><button class="cx-arw" id="cxNext" aria-label="Next space">›</button></div></div>
+    <div class="cx-track" id="cxTrack"></div>
+   </div>
+  </div>
+  <form class="cx-form rv" style="--d:.2s" id="cxForm" novalidate>
+   <div class="cx-fhead"><b>Send a message</b><small>We usually reply within 1–2 working days.</small></div>
+   <div class="cx-topics" id="cxTopics" role="group" aria-label="Topic"></div>
+   <div class="fl"><input id="cfName" required placeholder=" " autocomplete="name"><label for="cfName">Your name</label></div>
+   <div class="fl"><input id="cfEmail" type="email" required placeholder=" " autocomplete="email"><label for="cfEmail">Email</label></div>
+   <div class="fl"><select id="cfBranch" aria-label="Send to"></select><label for="cfBranch" class="up">Send to</label></div>
+   <div class="fl"><textarea id="cfMsg" required placeholder=" "></textarea><label for="cfMsg">Message</label></div>
+   <button class="btn" id="sendmsg" type="submit">Send message ›</button>
+   <button class="cx-chat" type="button" onclick="chat(1)">💬 Or ask our assistant for a quick answer</button>
+   <div class="cx-done" id="cxDone" hidden><span>★</span><b>Your email is ready.</b><small>Your email app opened with the message filled in. Just press send.</small></div>
+  </form>
  </div></section>
 </main>
 
