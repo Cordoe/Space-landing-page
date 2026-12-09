@@ -7,7 +7,13 @@ h1,h2,h3,.brand b,.nav a{font-family:'Barlow Condensed',Impact,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
 .brand{display:flex;align-items:center;gap:10px;color:var(--navy)}
 .brand i{width:34px;height:34px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal}
-.brand i.lg{background:#1e2a6e url(../assets/images/logo.jpg) -59px -11px/142px auto no-repeat}.brand b{font-size:20px;letter-spacing:.5px;text-transform:uppercase}
+.brand i.lg {
+    background: #ffffff url("logo.jpg") center / contain no-repeat;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+}.brand b{font-size:20px;letter-spacing:.5px;text-transform:uppercase}
 @media (prefers-color-scheme:dark){.brand{color:#fff}}
 .nav{display:flex;height:100%}.nav a{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;border-bottom:3px solid transparent;text-decoration:none;font-family:Inter,sans-serif;font-size:13px}
 .nav a.on{color:var(--red);border-color:var(--red)}
