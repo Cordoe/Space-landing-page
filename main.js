@@ -29,14 +29,14 @@ const KB=[
  [/what is|about|american space/,"An American Corner Mtaani is a free, public centre supported by the U.S. Embassy where you can practise English, get study-in-the-U.S. advice, use technology and join community events."],
  [/join|register|sign|member/,"Joining is free and takes 3 steps: visit or message us, register with our team, then start exploring programs and events."],
  [/event|what.?s on|workshop/,"We host workshops, clubs, speaker sessions and cultural nights every month. Check the Events slide for dates and how to register."],
- [/hour|open|time|when/,"We’re open Monday to Friday 8:00 am to 6:30 pm and Saturday 8:30 am to 5:00 pm, closed on Sundays and Kenyan public holidays."],
+ [/hour|open|time|when/,"We’re open Monday to Friday 8:00 am to 4:00 pm and Saturday 9:00 am to 1:00 pm, closed on Sundays and on Kenyan and American public holidays."],
  [/where|location|address|visit/,"We’re at the Kenya National Library Service, Maktaba Kuu, Nairobi. Visit us any time during opening hours. It’s free."],
  [/english/,"English Learning offers conversation clubs, practice sessions and online resources to build confidence."],
  [/study|u\.s\.|university|college|advis/,"Our advisers help with programs, applications and preparing to study in the United States."],
  [/tech|digital|computer|internet|wifi/,"Makerlab technology, eLibraryUSA and hands-on workshops are available to learn and create with technology."],
  [/culture|community|film|speaker/,"Culture & Community includes speaker series, film nights and exchanges that bring people together."],
  [/free|cost|price|fee/,"Everything at the American Corner Mtaani is free and open to everyone."],
- [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaani@ke.americanspaces.info, or use the Contact slide to message any American Space in Kenya."]];
+ [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaani@ke.americanspaces.info, or use the Contact slide to message any American Space in Kenya."]];;
 const msgs=document.getElementById('msgs'),qi=document.getElementById('q');
 ["What is an American Corner Mtaani?","How do I join?","Upcoming events","Opening hours"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);document.getElementById('chips').appendChild(b)});
 function chat(o){chatOpen=!!o;document.getElementById('chat').classList.toggle('open',chatOpen);document.getElementById('fab').style.display=chatOpen?'none':'flex';if(o)qi.focus();sched()}
@@ -46,7 +46,7 @@ function sendQ(){const t=qi.value.trim();if(!t)return;qi.value='';ask(t)}
 qi.addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
 // ===== American Spaces data (Visit + Contact) =====
 const SPACES=[
- {id:'mtaani',chip:'Mtaani · KNLS HQ',city:'Nairobi · Upper Hill',name:'American Corner Mtaani',tag:'Our home',addr:'Maktaba Kuu Building, Ngong Road, Upper Hill',map:'Kenya National Library Service Maktaba Kuu, Ngong Road, Nairobi',phone:'+254202739893',phoneTxt:'+254 20 273 9893',email:'acmtaani@ke.americanspaces.info',web:'https://www.facebook.com/p/American-Corner-Mtaani-61565093887159/',hours:'Mon–Fri 8:00–18:30 · Sat 8:30–17:00',sched:{1:[480,1110],2:[480,1110],3:[480,1110],4:[480,1110],5:[480,1110],6:[510,1020]}},
+ {id:'mtaani',chip:'Mtaani · KNLS HQ',city:'Nairobi · Upper Hill',name:'American Corner Mtaani',tag:'Our home',addr:'Mezzanine Floor, KNLS Maktaba Kuu, Ngong Road, Upper Hill',map:'Kenya National Library Service Maktaba Kuu, Ngong Road, Nairobi',phone:'+254202739893',phoneTxt:'+254 20 273 9893',email:'acmtaani@ke.americanspaces.info',web:'https://www.facebook.com/p/American-Corner-Mtaani-61565093887159/',hours:'Mon–Fri 8:00–16:00 · Sat 9:00–13:00',sched:{1:[480,960],2:[480,960],3:[480,960],4:[480,960],5:[480,960],6:[540,780]}},
  {id:'center',chip:'American Center',city:'Nairobi · Gigiri',name:'American Center Nairobi',addr:'U.S. Embassy, United Nations Avenue, Gigiri',map:'U.S. Embassy Nairobi, United Nations Avenue, Gigiri',phone:'+254203636205',phoneTxt:'+254 20 363 6205',email:'americancenternairobi@state.gov',web:'https://ke.usembassy.gov/american-center-nairobi/'},
  {id:'moi',chip:'Moi University',city:'Nairobi · CBD',name:'American Corner Moi University',addr:'Moi University Nairobi Campus, The Bazaar Plaza, Moi Avenue',map:'The Bazaar Plaza, Moi Avenue, Nairobi',phone:'+254721302481',phoneTxt:'+254 721 302 481',email:'americancornermoi@gmail.com',web:'https://www.facebook.com/americancornermoinairobi/'},
  {id:'mombasa',chip:'Majengo',city:'Mombasa · Majengo',name:'American Corner Mombasa',addr:'MEWA Information Center, My-Tac Hall, next to Masjid Musa, Majengo',map:'American Corner, WMW6+HM, Mombasa, Kenya',phone:'+254722819795',phoneTxt:'+254 722 819 795',email:'americancornermombasa@gmail.com',web:'https://www.facebook.com/AmericancornerMombasa/'},
@@ -92,4 +92,5 @@ $('cxForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;le
  location.href='mailto:'+$('cfBranch').value+'?subject='+encodeURIComponent('['+topic+'] Message from the website')+'&body='+encodeURIComponent(body);
  $('cxDone').hidden=false});
 
+render();
 render();
