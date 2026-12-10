@@ -29,14 +29,14 @@ const KB=[
  [/what is|about|american space/,"An American Corner Mtaani is a free, public centre supported by the U.S. Embassy where you can practise English, get study-in-the-U.S. advice, use technology and join community events."],
  [/join|register|sign|member/,"Joining is free and takes 3 steps: visit or message us, register with our team, then start exploring programs and events."],
  [/event|what.?s on|workshop/,"We host workshops, clubs, speaker sessions and cultural nights every month. Check the Events slide for dates and how to register."],
- [/hour|open|time|when/,"We’re open Monday to Saturday, 9:00 am to 5:00 pm, and closed on Kenyan public holidays."],
+ [/hour|open|time|when/,"We’re open Monday to Friday 8:00 am to 4:00 pm and Saturday 9:00 am to 1:00 pm, closed on Sundays and on Kenyan and American public holidays."],
  [/where|location|address|visit/,"We’re at the Kenya National Library Service, Maktaba Kuu, Nairobi. Visit us any time during opening hours. It’s free."],
  [/english/,"English Learning offers conversation clubs, practice sessions and online resources to build confidence."],
  [/study|u\.s\.|university|college|advis/,"Our advisers help with programs, applications and preparing to study in the United States."],
  [/tech|digital|computer|internet|wifi/,"Makerlab technology, eLibraryUSA and hands-on workshops are available to learn and create with technology."],
  [/culture|community|film|speaker/,"Culture & Community includes speaker series, film nights and exchanges that bring people together."],
  [/free|cost|price|fee/,"Everything at the American Corner Mtaani is free and open to everyone."],
- [/contact|phone|email|whatsapp/,"Use the Contact slide to send a message, or reach us on [phone / WhatsApp / email]."]];
+ [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaanike@gmail.com, or use the Contact slide to message any American Space in Kenya."]];;
 const msgs=document.getElementById('msgs'),qi=document.getElementById('q');
 ["What is an American Corner Mtaani?","How do I join?","Upcoming events","Opening hours"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);document.getElementById('chips').appendChild(b)});
 function chat(o){chatOpen=!!o;document.getElementById('chat').classList.toggle('open',chatOpen);document.getElementById('fab').style.display=chatOpen?'none':'flex';if(o)qi.focus();sched()}
@@ -44,5 +44,53 @@ function add(t,u){const d=document.createElement('div');d.className='m'+(u?' u':
 function ask(t){chat(1);add(t,1);setTimeout(()=>{const k=KB.find(x=>x[0].test(t.toLowerCase()));add(k?k[1]:"I’m not sure about that yet. Please use the Contact slide to message our team and we’ll get back to you.")},450)}
 function sendQ(){const t=qi.value.trim();if(!t)return;qi.value='';ask(t)}
 qi.addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
-document.getElementById('sendmsg').onclick=function(){this.textContent='Thanks! We’ll be in touch.'};
+// ===== American Spaces data (Visit + Contact) =====
+const SPACES=[
+ {id:'mtaani',chip:'Mtaani · KNLS HQ',city:'Nairobi · Upper Hill',name:'American Corner Mtaani',tag:'Our home',addr:'Mezzanine Floor, KNLS Maktaba Kuu, Ngong Road, Upper Hill',map:'Kenya National Library Service Maktaba Kuu, Ngong Road, Nairobi',phone:'0183673593',phoneTxt:'0183673593',email:'acmtaanike@gmail.com',web:'https://www.facebook.com/p/American-Corner-Mtaani-61565093887159/',hours:'Mon–Fri 8:00–16:00 · Sat 9:00–13:00',sched:{1:[480,960],2:[480,960],3:[480,960],4:[480,960],5:[480,960],6:[540,780]}},
+ {id:'center',chip:'American Center',city:'Nairobi · Gigiri',name:'American Center Nairobi',addr:'U.S. Embassy, United Nations Avenue, Gigiri',map:'U.S. Embassy Nairobi, United Nations Avenue, Gigiri',phone:'+254203636205',phoneTxt:'+254 20 363 6205',email:'americancenternairobi@state.gov',web:'https://ke.usembassy.gov/american-center-nairobi/'},
+ {id:'moi',chip:'Moi University',city:'Nairobi · CBD',name:'American Corner Moi University',addr:'Moi University Nairobi Campus, The Bazaar Plaza, Moi Avenue',map:'The Bazaar Plaza, Moi Avenue, Nairobi',phone:'+254721302481',phoneTxt:'+254 721 302 481',email:'americancornermoi@gmail.com',web:'https://www.facebook.com/americancornermoinairobi/'},
+ {id:'mombasa',chip:'Majengo',city:'Mombasa · Majengo',name:'American Corner Mombasa',addr:'MEWA Information Center, My-Tac Hall, next to Masjid Musa, Majengo',map:'American Corner, WMW6+HM, Mombasa, Kenya',phone:'+254722819795',phoneTxt:'+254 722 819 795',email:'americancornermombasa@gmail.com',web:'https://www.facebook.com/AmericancornerMombasa/'},
+ {id:'nakuru',chip:'KNLS Library',city:'Nakuru',name:'American Corner Nakuru',addr:'KNLS Nakuru Branch, off Moses Mudavadi Road',map:'Kenya National Library Service Nakuru',phone:'+254720261120',phoneTxt:'+254 720 261 120',email:'americancornernakuru@gmail.com',web:'https://www.facebook.com/americancornernakuru/'},
+ {id:'lamu',chip:'Sea Front',city:'Lamu · Sea Front',name:'American Corner Lamu',addr:'Lamu Museum Information Center, Mwanaarafa House, Sea Front Road',map:'Lamu Museum, Lamu',phone:'+254722572736',phoneTxt:'+254 722 572 736',email:'americancornerlamu@gmail.com',web:'https://www.facebook.com/americancornerlamu1/'}];
+const $=id=>document.getElementById(id);
+function openState(s){if(!s.sched)return{t:'Call ahead for hours',c:'na'};
+ const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Nairobi'})),r=s.sched[n.getDay()],m=n.getHours()*60+n.getMinutes();
+ if(r&&m>=r[0]&&m<r[1])return{t:'Open now',c:'open'};return{t:'Closed now',c:'closed'}}
+let vi=0;
+function showSpace(i){vi=i;const s=SPACES[i],card=$('vxCard');
+ [...$('vxChips').children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+ card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap');
+ $('vxCity').textContent=s.city;$('vxName').textContent=s.name;$('vxAddr').textContent=s.addr;
+ $('vxHours').textContent=s.hours||'Varies by space. Please call ahead';
+ const o=openState(s);$('vxStatus').textContent=o.t;$('vxStatus').className='vx-status '+o.c;
+ const q=encodeURIComponent(s.map);$('vxDir').href='https://www.google.com/maps/dir/?api=1&destination='+q;
+ $('vxCall').href='tel:'+s.phone;$('vxCall').textContent='Call '+s.phoneTxt;
+ const f=$('vxMap');f.classList.add('fade');setTimeout(()=>{f.src='https://www.google.com/maps?q='+q+'&z=16&output=embed'},180);f.onload=()=>f.classList.remove('fade');
+ $('vxPin').textContent='★ '+s.name}
+SPACES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+s.city.split(' · ')[0]+'</b><small>'+s.chip+'</small>';b.onclick=()=>showSpace(i);$('vxChips').appendChild(b)});
+showSpace(0);
+// Contact directory carousel
+const tr=$('cxTrack');
+SPACES.forEach((s,i)=>{const c=document.createElement('article');c.className='cx-card'+(i===0?' home':'');
+ c.innerHTML=(s.tag?'<span class="cx-tag">★ '+s.tag+'</span>':'')+'<small>'+s.city+'</small><h3>'+s.name+'</h3>'+
+ '<a href="tel:'+s.phone+'"><i>☎</i>'+s.phoneTxt+'</a>'+
+ '<a href="mailto:'+s.email+'"><i>✉</i><span>'+s.email+'</span></a>'+
+ '<div class="cx-row"><a class="cx-link" href="'+s.web+'" target="_blank" rel="noopener">Page ↗</a><button type="button" class="cx-copy" data-e="'+s.email+'">Copy email</button></div>';tr.appendChild(c)});
+tr.addEventListener('click',e=>{const b=e.target.closest('.cx-copy');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.e);b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy email',1600)});
+const stepW=()=>(tr.firstElementChild?.offsetWidth||240)+14;
+$('cxPrev').onclick=()=>tr.scrollBy({left:-stepW(),behavior:'smooth'});$('cxNext').onclick=()=>tr.scrollBy({left:stepW(),behavior:'smooth'});
+// Swipes inside these carousels should not change slides
+[tr,$('vxChips')].forEach(el=>{el.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});el.addEventListener('touchend',e=>e.stopPropagation())});
+// Contact form
+const tps=['General','Visit & tours','Programs','Study in the U.S.','Partnerships'];let topic=tps[0];
+tps.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=i?'':'on';b.onclick=()=>{topic=t;[...$('cxTopics').children].forEach(x=>x.classList.toggle('on',x===b))};$('cxTopics').appendChild(b)});
+SPACES.forEach(s=>{const o=document.createElement('option');o.value=s.email;o.textContent=s.name+' ('+s.city.split(' · ')[0]+')';$('cfBranch').appendChild(o)});
+$('cxForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;
+ ['cfName','cfEmail','cfMsg'].forEach(id=>{const el=$(id),v=el.checkValidity();el.parentNode.classList.toggle('bad',!v);if(!v)ok=false});
+ if(!ok){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
+ const body=$('cfMsg').value+'\n\n— '+$('cfName').value+' ('+$('cfEmail').value+')';
+ location.href='mailto:'+$('cfBranch').value+'?subject='+encodeURIComponent('['+topic+'] Message from the website')+'&body='+encodeURIComponent(body);
+ $('cxDone').hidden=false});
+
+render();
 render();
