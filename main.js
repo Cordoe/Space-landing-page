@@ -1,4 +1,4 @@
-const names=["Home","About","Programs","Events","Visit","Contact"],DUR=7000;
+const names=["Home","About","Our Pillars","Events","Visit","Contact"],DUR=7000;
 const slides=[...document.querySelectorAll('.slide')],nav=document.getElementById('nav'),dots=document.getElementById('dots');
 document.getElementById('stage').style.setProperty('--dur',DUR+'ms');document.documentElement.style.setProperty('--dur',DUR+'ms');
 const durFor=i=>i===0?12000:DUR;let cur=0,timer=null,paused=false,chatOpen=false,hover=false;
