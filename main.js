@@ -36,7 +36,7 @@ const KB=[
  [/tech|digital|computer|internet|wifi/,"Makerlab technology, eLibraryUSA and hands-on workshops are available to learn and create with technology."],
  [/culture|community|film|speaker/,"Culture & Community includes speaker series, film nights and exchanges that bring people together."],
  [/free|cost|price|fee/,"Everything at the American Corner Mtaani is free and open to everyone."],
- [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaani@ke.americanspaces.info, or use the Contact slide to message any American Space in Kenya."]];;
+ [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaanike@gmail.com, or use the Contact slide to message any American Space in Kenya."]];;
 const msgs=document.getElementById('msgs'),qi=document.getElementById('q');
 ["What is an American Corner Mtaani?","How do I join?","Upcoming events","Opening hours"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);document.getElementById('chips').appendChild(b)});
 function chat(o){chatOpen=!!o;document.getElementById('chat').classList.toggle('open',chatOpen);document.getElementById('fab').style.display=chatOpen?'none':'flex';if(o)qi.focus();sched()}
