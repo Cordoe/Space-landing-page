@@ -525,18 +525,18 @@ main > .slide:nth-of-type(2) {
 
 .slide.light:nth-of-type(3) {
   background:
-    linear-gradient(rgba(244,244,250,.88),rgba(244,244,250,.82)),
-    url("flag-pillars.webp") center/cover no-repeat;
+    linear-gradient(rgba(255,255,255,.94),rgba(244,244,250,.90)),
+    url("american-flag.png") center/cover no-repeat;
 }
 
 main > .slide:nth-of-type(4) {
   background:
-    linear-gradient(rgba(32,32,68,.91),rgba(60,59,110,.86)),
-    url("flag-events.webp") center/cover no-repeat;
+    linear-gradient(rgba(32,32,68,.86),rgba(60,59,110,.82)),
+    url("american-flag.png") center/cover no-repeat;
 }
 
 .cx {
   background:
-    linear-gradient(rgba(32,32,68,.91),rgba(60,59,110,.86)),
-    url("flag-contact.webp") center/cover no-repeat;
+    linear-gradient(rgba(32,32,68,.90),rgba(60,59,110,.86)),
+    url("american-flag.png") center/cover no-repeat;
 }
