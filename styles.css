@@ -525,7 +525,7 @@ main > .slide:nth-of-type(2) {
 
 .slide.light:nth-of-type(3) {
   background:
-    linear-gradient(rgba(255,255,255,.94),rgba(244,244,250,.90)),
+    linear-gradient(rgba(255,255,255,.84),rgba(244,244,250,.80)),
     url("american-flag.png") center/cover no-repeat;
 }
 
