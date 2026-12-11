@@ -46,7 +46,7 @@ p{line-height:1.55;font-size:15px;margin:0 0 20px;max-width:440px}
 .item .n{font:700 28px 'Barlow Condensed';color:var(--red)}.item h3{margin:0 0 3px;font-size:19px;text-transform:none;color:var(--navy)}
 @media (prefers-color-scheme:dark){.item h3{color:#fff}}
 .item p{margin:0;font-size:13px}
-.progs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .prog{background:var(--card);border-top:5px solid var(--navy);padding:22px;display:flex;flex-direction:column;gap:10px;min-height:250px}
 .prog h3{font-size:22px;margin:0;color:var(--navy);text-transform:uppercase}.prog p{font-size:13px;flex:1}.prog .star{color:var(--red);font-size:22px}
 @media (prefers-color-scheme:dark){.prog h3{color:#fff}}
@@ -500,3 +500,11 @@ form textarea {
 @media (min-width:1800px) and (min-height:900px){html{zoom:1.3}.vx-map{max-height:calc(50vh / 1.3)}}
 @media (min-width:2500px) and (min-height:1300px){html{zoom:1.8}.vx-map{max-height:calc(50vh / 1.8)}}
 @media (min-width:3400px) and (min-height:1900px){html{zoom:2.4}.vx-map{max-height:calc(50vh / 2.4)}}
+
+    /* Our five core pillars */
+.prog h3{font-size:20px;line-height:1.15}
+.prog p{line-height:1.55}
+
+@media (min-width:821px){
+  .progs .prog:nth-child(4){grid-column:1}
+  .progs .prog:nth-child(5){grid-column:2}

@@ -35,6 +35,20 @@ const KB=[
  [/study|u\.s\.|university|college|advis/,"Our advisers help with programs, applications and preparing to study in the United States."],
  [/tech|digital|computer|internet|wifi/,"Makerlab technology, eLibraryUSA and hands-on workshops are available to learn and create with technology."],
  [/culture|community|film|speaker/,"Culture & Community includes speaker series, film nights and exchanges that bring people together."],
+ [/educationusa|educational advising|study in the u\.s\.|study in the us|advis/,
+ "Educational Advising (EducationUSA) provides guidance on studying in the United States."],
+
+ [/information about the united states|u\.s\. society|american history|united states/,
+ "The Information about the United States pillar helps you learn about U.S. society, culture and history."],
+
+ [/english language|english/,
+ "English Language Teaching and Learning helps you build your English skills with others."],
+
+ [/cultural programs|culture|community|film|speaker/,
+ "Cultural Programs include events that celebrate and connect cultures."],
+
+ [/alumni engagement|alumni|exchange alumni/,
+ "Alumni Engagement connects exchange alumni with the community."],
  [/free|cost|price|fee/,"Everything at the American Corner Mtaani is free and open to everyone."],
  [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaanike@gmail.com, or use the Contact slide to message any American Space in Kenya."]];;
 const msgs=document.getElementById('msgs'),qi=document.getElementById('q');
