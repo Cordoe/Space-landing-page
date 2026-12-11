@@ -343,33 +343,6 @@ footer .btn { min-height:42px; padding:9px 18px; }
 .paused .dot.on:after { animation-play-state:paused; }
 .pp { border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;margin-left:6px; }
 
-#fab {
-  position:fixed; right:22px; bottom:calc(var(--footer-h) + 16px + env(safe-area-inset-bottom,0px)); z-index:50;
-  display:flex; align-items:center; gap:8px;
-  min-height:50px; padding:12px 18px;
-  border:2px solid #fff;border-radius:999px;
-  background:var(--red);color:#fff;
-  font-size:13px;font-weight:800;
-  box-shadow:0 14px 35px rgba(32,32,68,.28);
-  cursor:pointer;
-}
-#chat {
-  position:fixed; right:22px; bottom:calc(var(--footer-h) + 16px + env(safe-area-inset-bottom,0px)); z-index:60;
-  width:min(360px,calc(100vw - 24px)); max-height:calc(100dvh - 150px);
-  display:none; flex-direction:column;
-  border:1px solid var(--line);border-radius:var(--radius-md);
-  background:var(--card);box-shadow:0 24px 70px rgba(32,32,68,.28);overflow:hidden;
-}
-#chat.open { display:flex; }
-#chat header { height:auto; min-height:62px; padding:12px 16px; border:0;border-bottom:4px solid var(--red); background:var(--navy); color:#fff; backdrop-filter:none; }
-#chat header b { display:block;font:800 14px "DM Sans",sans-serif }#chat header small{font-size:11px;opacity:.75}
-#chat header button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
-#msgs{flex:1;overflow:auto;padding:14px;background:var(--soft);min-height:150px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:88%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;line-height:1.45}
-.m.u{align-self:flex-end;background:var(--navy);color:#fff;border-color:var(--navy)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}.chips button{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;cursor:pointer}
-.send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}.send input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px}.send button{padding:0 16px;border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
-
 /* Visit and contact redesign */
 .rv { opacity:0; }
 .slide.on .rv { animation:rise .75s var(--ease) var(--d,0s) both; }
@@ -462,8 +435,6 @@ footer .btn { min-height:42px; padding:9px 18px; }
   footer { gap:6px;padding:7px 10px }
   footer .btn { min-height:40px;padding:8px 10px;font-size:11px }
   .dots { gap:5px }.dot.on{width:28px}.pp{display:none}
-  #fab { right:12px;bottom:calc(var(--footer-h) + 10px);padding:12px 14px }#fab span{display:none}
-  #chat { right:12px;bottom:calc(var(--footer-h) + 10px);max-height:calc(100dvh - 130px) }
   .vx-chips { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .vx-card { padding:16px }
   .vx-actions { flex-wrap:wrap }

@@ -9,7 +9,7 @@ A responsive, single-page landing site for **American Corner Mtaani** (Kenya Nat
 - Slides advance automatically (12 s for Home, 7 s for the rest) with an animated progress dot
 - Back / Next buttons, clickable dots and top navigation, arrow-key and swipe support
 - Auto-advance pauses on hover or focus, while the chatbot is open, or via the Pause button
-- Floating **chatbot** with quick-question chips and keyword-based answers
+- Floating American Spaces AI assistant backed by a separately deployed Cloudflare Worker
 - Red, white and blue (American flag) palette, with a dark-mode variant
 - Mobile-friendly layout, reduced-motion support
 
@@ -63,7 +63,7 @@ Then in the repository go to **Settings → Pages**, choose **Deploy from a bran
 - **Placeholders:** search `index.html` for text in `[square brackets]` (event names, dates, email, phone/WhatsApp, social handles) and replace it.
 - **Photos:** replace the files in `assets/images/` (keep the names, or update the `<img>` tags in the Home section). Landscape photos of about 1500 px wide work best.
 - **Slide timing:** edit `DUR` (default slides) and `durFor` (Home slide) at the top of `js/main.js`; the hero photo interval is the `4000` in `sched()`.
-- **Chatbot answers:** edit the `KB` list in `js/main.js`. It is keyword-based, not a live AI service.
+- **Chatbot setup, deployment, and knowledge refresh:** see [`chatbot/README.md`](chatbot/README.md).
 - **Colours:** change the variables at the top of `css/styles.css` (`--navy`, `--red`, etc.).
 - **Contact form:** the form is a front-end demo and does not send messages. Connect it to a service such as Formspree or your own backend.
 

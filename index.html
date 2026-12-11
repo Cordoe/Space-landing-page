@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chatbot/chatbot.css">
 </head>
 <body>
 <header>
@@ -217,14 +218,42 @@
 <button class="btn" id="next">Next</button>
 </footer>
 
-<button id="fab" onclick="chat(1)" aria-label="Open chat">💬 <span>Chat with us</span></button>
-<div id="chat" role="dialog" aria-label="Chatbot">
- <header><div><b>American Corner Mtaani assistant</b><small>Usually replies instantly</small></div><button onclick="chat(0)" aria-label="Close">×</button></header>
- <div id="msgs"><div class="m">Hi! I’m the American Corner Mtaani assistant. Ask me about programs, events or how to join.</div></div>
- <div class="chips" id="chips"></div>
- <div class="send"><input id="q" placeholder="Type your question…"><button onclick="sendQ()">Send</button></div>
-</div>
+<button id="fab" class="chat-launcher" type="button" aria-label="Open the American Spaces AI assistant" aria-controls="chat" aria-expanded="false" title="Chat with us">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+ <span>Chat with us</span>
+</button>
+<section id="chat" class="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" aria-hidden="true" inert>
+ <header class="chat-header">
+  <div class="chat-heading"><span class="chat-mark" aria-hidden="true">✦</span><div><b id="chat-title">American Spaces assistant</b><small>AI guide · Built with Llama</small></div></div>
+  <div class="chat-tools">
+   <button id="chat-reset" class="chat-icon-button" type="button" aria-label="Start a new conversation" title="Start a new conversation">↺</button>
+   <button id="chat-minimize" class="chat-icon-button" type="button" aria-label="Minimize chat" title="Minimize">−</button>
+   <button id="chat-close" class="chat-icon-button" type="button" aria-label="Close chat" title="Close">×</button>
+  </div>
+ </header>
+ <div id="msgs" class="chat-messages empty" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation">
+  <div id="chat-welcome" class="chat-welcome">
+   <p>Hello! Welcome to American Spaces. I can help you explore American Corner Mtaani, its programmes, and ways to visit. What would you like to know?</p>
+   <div id="chips" class="chat-suggestions" aria-label="Suggested questions">
+    <button type="button" data-prompt="What can I do at American Corner Mtaani?">What can I do at Mtaani?</button>
+    <button type="button" data-prompt="How do I visit an American Space in Kenya?">How do I visit?</button>
+    <button type="button" data-prompt="Where can I find English-learning resources?">English-learning resources</button>
+   </div>
+  </div>
+ </div>
+ <div id="chat-status" class="chat-status" role="status" aria-live="polite" hidden></div>
+ <form id="chat-form" class="chat-composer">
+  <label class="chat-sr-only" for="q">Your message</label>
+  <textarea id="q" rows="1" maxlength="2000" placeholder="Ask about American Spaces…" autocomplete="off"></textarea>
+  <button id="chat-send" type="submit" aria-label="Send message" title="Send message">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 4-4"/></svg>
+  </button>
+ </form>
+ <p class="chat-privacy">AI assistant, not live staff. Chat stays in this page session and is not stored by the site. Messages go to Cloudflare AI; please don’t share sensitive personal information.</p>
+</section>
 
 <script src="main.js"></script>
+<script src="chatbot/config.js"></script>
+<script src="chatbot/chatbot.js"></script>
 </body>
 </html>

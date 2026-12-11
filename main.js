@@ -24,40 +24,6 @@ st.addEventListener('focusin',()=>{hover=true;sched()});st.addEventListener('foc
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 let tx=0;st.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 st.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))});
-// Chatbot
-const KB=[
- [/what is|about|american space/,"An American Corner Mtaani is a free, public centre supported by the U.S. Embassy where you can practise English, get study-in-the-U.S. advice, use technology and join community events."],
- [/join|register|sign|member/,"Joining is free and takes 3 steps: visit or message us, register with our team, then start exploring programs and events."],
- [/event|what.?s on|workshop/,"We host workshops, clubs, speaker sessions and cultural nights every month. Check the Events slide for dates and how to register."],
- [/hour|open|time|when/,"We’re open Monday to Friday 8:00 am to 4:00 pm and Saturday 9:00 am to 1:00 pm, closed on Sundays and on Kenyan and American public holidays."],
- [/where|location|address|visit/,"We’re at the Kenya National Library Service, Maktaba Kuu, Nairobi. Visit us any time during opening hours. It’s free."],
- [/english/,"English Learning offers conversation clubs, practice sessions and online resources to build confidence."],
- [/study|u\.s\.|university|college|advis/,"Our advisers help with programs, applications and preparing to study in the United States."],
- [/tech|digital|computer|internet|wifi/,"Makerlab technology, eLibraryUSA and hands-on workshops are available to learn and create with technology."],
- [/culture|community|film|speaker/,"Culture & Community includes speaker series, film nights and exchanges that bring people together."],
- [/educationusa|educational advising|study in the u\.s\.|study in the us|advis/,
- "Educational Advising (EducationUSA) provides guidance on studying in the United States."],
-
- [/information about the united states|u\.s\. society|american history|united states/,
- "The Information about the United States pillar helps you learn about U.S. society, culture and history."],
-
- [/english language|english/,
- "English Language Teaching and Learning helps you build your English skills with others."],
-
- [/cultural programs|culture|community|film|speaker/,
- "Cultural Programs include events that celebrate and connect cultures."],
-
- [/alumni engagement|alumni|exchange alumni/,
- "Alumni Engagement connects exchange alumni with the community."],
- [/free|cost|price|fee/,"Everything at the American Corner Mtaani is free and open to everyone."],
- [/contact|phone|email|whatsapp/,"Call American Corner Mtaani on +254 20 273 9893, email acmtaanike@gmail.com, or use the Contact slide to message any American Space in Kenya."]];;
-const msgs=document.getElementById('msgs'),qi=document.getElementById('q');
-["What is an American Corner Mtaani?","How do I join?","Upcoming events","Opening hours"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);document.getElementById('chips').appendChild(b)});
-function chat(o){chatOpen=!!o;document.getElementById('chat').classList.toggle('open',chatOpen);document.getElementById('fab').style.display=chatOpen?'none':'flex';if(o)qi.focus();sched()}
-function add(t,u){const d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function ask(t){chat(1);add(t,1);setTimeout(()=>{const k=KB.find(x=>x[0].test(t.toLowerCase()));add(k?k[1]:"I’m not sure about that yet. Please use the Contact slide to message our team and we’ll get back to you.")},450)}
-function sendQ(){const t=qi.value.trim();if(!t)return;qi.value='';ask(t)}
-qi.addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
 // ===== American Spaces data (Visit + Contact) =====
 const SPACES=[
  {id:'mtaani',chip:'Mtaani · KNLS HQ',city:'Nairobi · Upper Hill',name:'American Corner Mtaani',tag:'Our home',addr:'Mezzanine Floor, KNLS Maktaba Kuu, Ngong Road, Upper Hill',map:'Kenya National Library Service Maktaba Kuu, Ngong Road, Nairobi',phone:'0183673593',phoneTxt:'0183673593',email:'acmtaanike@gmail.com',web:'https://www.facebook.com/p/American-Corner-Mtaani-61565093887159/',hours:'Mon–Fri 8:00–16:00 · Sat 9:00–13:00',sched:{1:[480,960],2:[480,960],3:[480,960],4:[480,960],5:[480,960],6:[540,780]}},
