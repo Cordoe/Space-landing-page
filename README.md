@@ -1,72 +1,190 @@
-# American Corner Mtaani – Landing Page
+# American Corner Mtaani
 
-A responsive, single-page landing site for **American Corner Mtaani** (Kenya National Library Service, Maktaba Kuu, Nairobi). It is plain HTML, CSS and JavaScript, with no build step and no dependencies to install.
+**Create. Connect. Collaborate.**
+
+*A digital gateway to learning, innovation, creativity, and collaboration.*
+
+**[Visit the Live Website](https://ka-0x.github.io/Space-landing-page/)** · **[View GitHub Repository](https://github.com/ka-0x/Space-landing-page)**
+
+---
+
+## About American Corner Mtaani
+
+**American Corner Mtaani** is a vibrant hub for innovation and learning, powered by the **U.S. Embassy Nairobi** and hosted by the **Kenya National Library Service (KNLS)**.
+
+The partnership connects the community with global opportunities, educational resources, technology, and local expertise.
+
+The Corner is guided by three core pillars:
+
+- **Create** — Encouraging creativity, innovation, and hands-on exploration.
+- **Connect** — Bringing people together through communities, networks, and opportunities.
+- **Collaborate** — Supporting shared learning, projects, and meaningful partnerships.
+
+## About the Project
+
+This repository contains the official website for American Corner Mtaani.
+
+The website serves as a digital entry point for visitors to discover the Corner, explore its programmes, learn about upcoming events, find opportunities to participate, and access relevant contact information.
+
+It is built as a responsive, single-page web experience using standard HTML, CSS, and JavaScript, with an integrated AI-assisted chatbot.
 
 ## Features
 
-- Six slides: Home, About, Programs, Events, Visit, Contact
-- Home slide is a full-screen photo carousel with headline text over each picture
-- Slides advance automatically (12 s for Home, 7 s for the rest) with an animated progress dot
-- Back / Next buttons, clickable dots and top navigation, arrow-key and swipe support
-- Auto-advance pauses on hover or focus, while the chatbot is open, or via the Pause button
-- Floating American Spaces AI assistant backed by a separately deployed Cloudflare Worker
-- Red, white and blue (American flag) palette, with a dark-mode variant
-- Mobile-friendly layout, reduced-motion support
+### Website Experience
 
-## Project structure
+- **Six navigable sections:** Home, About, Programs, Events, Visit, and Contact.
+- **Interactive homepage:** Full-screen photo carousel with headline content.
+- **Slide navigation:** Previous and next controls, clickable navigation indicators, and top navigation.
+- **Keyboard navigation:** Arrow-key support for navigating between sections.
+- **Touch navigation:** Swipe gestures for mobile visitors.
+- **Automatic progression:** Timed slide transitions with an animated progress indicator.
+- **Pause controls:** Automatic progression pauses on hover or focus, while the chatbot is open, or when manually paused.
+- **Responsive design:** Layouts adapt to mobile, tablet, and desktop screens.
+- **Accessibility considerations:** Includes reduced-motion support and accessible interaction labels.
 
+### AI-Assisted Visitor Support
+
+The website includes a floating chatbot interface connected to a separately deployed Cloudflare Worker.
+
+The chatbot helps visitors:
+
+- Discover information about American Corner Mtaani.
+- Explore programmes, activities, and opportunities.
+- Find answers to common visitor questions.
+- Access relevant information through a conversational interface.
+
+### Visitor Information
+
+Dedicated website sections help visitors discover:
+
+- The Corner's mission and offerings.
+- Programmes and educational opportunities.
+- Events and activities.
+- Visiting information.
+- Contact details and ways to get involved.
+
+## Technology Stack
+
+| Component                      | Technology         |
+| ------------------------------ | ------------------ |
+| Frontend structure             | HTML5              |
+| Styling and responsive layouts | CSS3               |
+| Browser-side interactions      | JavaScript         |
+| Chatbot backend                | Cloudflare Workers |
+| Version control                | Git                |
+| Source repository              | GitHub             |
+| Website hosting                | GitHub Pages       |
+
+The frontend is intentionally lightweight and does not require a frontend build system or package installation for basic local development.
+
+## Project Structure
+
+```text
+Space-landing-page/
+│
+├── index.html
+│
+├── styles.css
+│
+├── main.js
+│
+├── chatbot/
+│   ├── chatbot.js
+│   │
+│   └── worker/
+│       └── Cloudflare Worker backend
+│
+└── assets/
+    └── Website images and supporting assets
 ```
-american-corner-mtaani/
-├── index.html              # Page markup (all six slides, nav, chatbot)
-├── css/
-│   └── styles.css          # All styling, colour tokens, responsive + dark mode
-├── js/
-│   └── main.js             # Slideshow, hero carousel, chatbot logic
-├── assets/
-│   ├── images/             # Hero photos and logo
-│   └── icons/
-│       └── favicon.svg
-├── README.md
-└── .gitignore
-```
 
-## Run locally
+The structure above highlights the primary project components. Additional supporting files may be present in the repository.
 
-**Option 1 – open the file:** double-click `index.html`.
+## Running Locally
 
-**Option 2 – local server (recommended):**
+The website is a static frontend and can be previewed locally without installing additional frontend dependencies.
+
+### 1. Clone the repository
 
 ```bash
-cd american-corner-mtaani
+git clone https://github.com/ka-0x/Space-landing-page.git
+```
+
+### 2. Enter the project directory
+
+```bash
+cd Space-landing-page
+```
+
+### 3. Start a local development server
+
+If Python 3 is installed:
+
+```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
 ```
 
-An internet connection is needed only to load the Google Fonts (Barlow Condensed and Inter). Without it the page falls back to system fonts.
+### 4. Open the website
 
-## Publish on GitHub Pages
+Visit:
+
+```text
+http://localhost:8000
+```
+
+**Note:** The chatbot connects to a separately deployed Cloudflare Worker. Running the frontend locally does not automatically start the chatbot backend.
+
+## Deployment
+
+### Frontend
+
+The original website is hosted on GitHub Pages. This repository is a fork of the original project.
+
+| Resource | Address |
+|---|---|
+| Live website (original) | https://cordoe.github.io/Space-landing-page/ |
+| Original repository | https://github.com/Cordoe/Space-landing-page |
+| My fork | https://github.com/ka-0x/Space-landing-page |
+| Original deployment branch | `main` |
+
+Changes pushed to the deployment branch are published through GitHub Pages. Deployment may take a few minutes.
+
+### Chatbot Backend
+
+The chatbot backend is deployed independently using **Cloudflare Workers**.
+
+Frontend-only changes generally do not require a new Worker deployment. Changes to the Worker source code or configuration must be deployed separately.
+
+## Contributing
+
+Contributions that improve accessibility, usability, responsiveness, reliability, and the overall visitor experience are welcome.
+
+When contributing:
+
+1. Keep changes focused and avoid unrelated modifications.
+2. Preserve existing images, content, links, and working interactions unless changes are intentional.
+3. Test layouts on both mobile and desktop screen sizes.
+4. Verify navigation, buttons, contact actions, and chatbot interactions.
+5. Review your Git diff before committing.
+6. Never commit API keys, credentials, access tokens, or other sensitive information.
+
+### Suggested Git Workflow
 
 ```bash
-cd american-corner-mtaani
-git init
-git add .
-git commit -m "Add American Corner Mtaani landing page"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+git checkout -b feature/your-change
+git add <files-you-changed>
+git commit -m "Describe your changes"
+git push -u origin feature/your-change
 ```
 
-Then in the repository go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
+## Project Purpose
 
-## Customise
+The American Corner Mtaani website aims to make learning resources, programmes, events, and opportunities more accessible to the community.
 
-- **Placeholders:** search `index.html` for text in `[square brackets]` (event names, dates, email, phone/WhatsApp, social handles) and replace it.
-- **Photos:** replace the files in `assets/images/` (keep the names, or update the `<img>` tags in the Home section). Landscape photos of about 1500 px wide work best.
-- **Slide timing:** edit `DUR` (default slides) and `durFor` (Home slide) at the top of `js/main.js`; the hero photo interval is the `4000` in `sched()`.
-- **Chatbot setup, deployment, and knowledge refresh:** see [`chatbot/README.md`](chatbot/README.md).
-- **Colours:** change the variables at the top of `css/styles.css` (`--navy`, `--red`, etc.).
-- **Contact form:** the form is a front-end demo and does not send messages. Connect it to a service such as Formspree or your own backend.
+It is more than an informational website: it is a digital connection between American Corner Mtaani and the people it serves.
 
-## Photo credits
+---
 
-Check that you have permission to use every photo in `assets/images/` before publishing. The computer photo from the VOA report and the library photo were found online; replace them with photos you own or have licensed if you are unsure.
+---
+**American Corner Mtaani**
+*Create. Connect. Collaborate.*
