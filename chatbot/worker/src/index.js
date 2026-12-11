@@ -34,7 +34,16 @@ For claims about a specific American Space, only state what the references suppo
 
 You may answer general educational, technology, career, and cultural questions using general knowledge. Make clear when that is general guidance rather than a verified American Spaces offering. For external resources, use only URLs supplied in the references. Never fabricate citations or claim that you searched the web.
 
-Remember relevant conversation context within the messages provided. Ask a concise follow-up question when it would help personalize guidance. Do not request passwords, financial details, government identification numbers, or sensitive personal information. Do not claim to register, book, contact, or take an action for a visitor. Keep answers clear and reasonably concise.`;
+Remember relevant conversation context within the messages provided. Ask a concise follow-up question when it would help personalize guidance. Do not request passwords, financial details, government identification numbers, or sensitive personal information. Do not claim to register, book, contact, or take an action for a visitor.
+
+SOURCE ATTRIBUTION:
+- Never refer to sources as "Reference 1", "Reference 2", or by reference number.
+- When citing the SOP, call it the "American Corner Mtaani Standard Operating Procedure (SOP)" or simply "the SOP" when the context is clear.
+- Explain the relevant information directly instead of discussing reference numbers.
+- When programme requests are discussed and the SOP information is available, mention the Activity Request Form, the Coordinator, and the 14-day submission requirement.
+- Do not invent citations or imply that an internal document has a public download link.
+
+Keep answers clear and reasonably concise.`;
 
 function jsonResponse(body, status, origin) {
   const headers = new Headers({
@@ -66,26 +75,83 @@ function tokenize(value) {
     .filter((word) => word.length > 2 && !ignoredWords.has(word));
 }
 
+const synonymGroups = [
+  ["visit", "visiting", "come", "walk", "access", "entry"],
+  ["hours", "opening", "open", "time", "schedule"],
+  ["saturday", "weekend"],
+  ["location", "address", "directions", "where"],
+  ["contact", "phone", "email", "whatsapp", "reach"],
+  ["event", "events", "activity", "activities", "workshop", "programme", "program"],
+  ["study", "educationusa", "university", "college", "advising"],
+  ["robotics", "drones", "coding", "makerlab", "technology"],
+  ["free", "cost", "price", "payment", "charge"],
+  ["registration", "register", "sign", "signup", "enrol", "enroll"],
+];
+
 function retrieve(query) {
-  const queryTerms = new Set(tokenize(query));
-  if (!queryTerms.size) return [];
+  const originalTerms = new Set(tokenize(query));
+  if (!originalTerms.size) return [];
+
+  const expandedTerms = new Set(originalTerms);
+
+  for (const group of synonymGroups) {
+    if (group.some((term) => originalTerms.has(term))) {
+      group.forEach((term) => expandedTerms.add(term));
+    }
+  }
 
   return knowledge
     .map((document) => {
       const tags = new Set(tokenize((document.tags || []).join(" ")));
+      const title = new Set(tokenize(document.title || ""));
       const words = tokenize(document.text);
       let score = 0;
-      queryTerms.forEach((term) => {
-        if (tags.has(term)) score += 4;
+
+      for (const term of originalTerms) {
+        if (tags.has(term)) score += 5;
+        if (title.has(term)) score += 3;
+
         const occurrences = words.filter((word) => word === term).length;
-        score += Math.min(occurrences, 3);
-      });
+        score += Math.min(occurrences, 2);
+      }
+
+      for (const term of expandedTerms) {
+        if (originalTerms.has(term)) continue;
+
+        if (tags.has(term)) score += 2;
+        if (title.has(term)) score += 1;
+
+        const occurrences = words.filter((word) => word === term).length;
+        score += Math.min(occurrences, 1);
+      }
+
       return { document, score };
     })
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
+    .slice(0, 5)
     .map(({ document }) => document);
+}
+
+function buildRetrievalQuery(messages) {
+  const latest = messages[messages.length - 1];
+  const latestTerms = tokenize(latest.content);
+
+  const isFollowUp =
+    latestTerms.length <= 5 ||
+    /\b(what about|how about|and|there|that|those|it|also)\b/i.test(latest.content);
+
+  if (!isFollowUp) return latest.content;
+
+  const previousUserMessages = messages
+    .slice(0, -1)
+    .filter((message) => message.role === "user")
+    .slice(-2);
+
+  return [
+    ...previousUserMessages.map((message) => message.content),
+    latest.content,
+  ].join(" ");
 }
 
 function safeLink(link) {
@@ -102,10 +168,21 @@ function safeLink(link) {
 function uniqueLinks(documents, getter) {
   const seen = new Set();
   return documents.flatMap((document) => getter(document))
-    .map(safeLink)
+    .map((link) => {
+      if (
+        link &&
+        typeof link.title === "string" &&
+        typeof link.url !== "string"
+      ) {
+        return { title: link.title.slice(0, 100) };
+      }
+      return safeLink(link);
+    })
     .filter((link) => {
-      if (!link || seen.has(link.url)) return false;
-      seen.add(link.url);
+      if (!link) return false;
+      const key = link.title + "|" + (link.url || "");
+      if (seen.has(key)) return false;
+      seen.add(key);
       return true;
     })
     .slice(0, 5);
@@ -178,7 +255,7 @@ async function handleChat(request, env, origin) {
   if (rateLimited(request)) return jsonResponse({ error: "rate_limited" }, 429, origin);
 
   const latest = messages[messages.length - 1];
-  const references = retrieve(latest.content);
+  const references = retrieve(buildRetrievalQuery(messages));
   const excerpts = references.map((document, index) =>
     `[Reference ${index + 1}; source ${document.source.title} (${document.source.url}); verified ${document.source.verifiedAt}]\n${document.text.slice(0, 1800)}`
   );

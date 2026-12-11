@@ -77,24 +77,35 @@
   window.chat = (open) => setOpen(Boolean(open));
 
   function addLinkGroup(item, label, values) {
-    if (!values.length) return;
-    const group = document.createElement("div");
-    group.className = "chat-link-group";
-    const heading = document.createElement("span");
-    heading.textContent = label;
-    const links = document.createElement("div");
-    links.className = "chat-sources";
-    values.forEach((source) => {
+  if (!values.length) return;
+
+  const group = document.createElement("div");
+  group.className = "chat-link-group";
+
+  const heading = document.createElement("span");
+  heading.textContent = label;
+
+  const links = document.createElement("div");
+  links.className = "chat-sources";
+
+  values.forEach((source) => {
+    if (source.url) {
       const link = document.createElement("a");
       link.href = source.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = source.title;
       links.append(link);
-    });
-    group.append(heading, links);
-    item.append(group);
-  }
+    } else {
+      const text = document.createElement("span");
+      text.textContent = source.title;
+      links.append(text);
+    }
+  });
+
+  group.append(heading, links);
+  item.append(group);
+}
 
   function addMessage(role, text, sources = [], resources = []) {
     const item = document.createElement("article");
@@ -110,13 +121,16 @@
     item.append(label, bubble);
 
     const safeSources = sources.filter((source) => {
-      if (!source || typeof source.title !== "string" || typeof source.url !== "string") return false;
-      try {
-        return new URL(source.url).protocol === "https:";
-      } catch {
-        return false;
-      }
-    }).slice(0, 5);
+  if (!source || typeof source.title !== "string") return false;
+
+  if (!source.url) return true;
+
+  try {
+    return new URL(source.url).protocol === "https:";
+  } catch {
+    return false;
+  }
+}).slice(0, 5);
 
     if (role === "assistant") {
       addLinkGroup(item, "Sources", safeSources);
