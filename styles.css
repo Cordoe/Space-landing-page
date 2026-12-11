@@ -515,3 +515,28 @@ footer .btn { min-height:42px; padding:9px 18px; }
   *,*:before,*:after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important }
   .hc.on .ph { transform:none }
 }
+
+/* Subtle supplied American flag textures for the four solid-background pages. */
+main > .slide:nth-of-type(2) {
+  background:
+    linear-gradient(rgba(32,32,68,.88),rgba(60,59,110,.82)),
+    url("flag-about.webp") center/cover no-repeat;
+}
+
+.slide.light:nth-of-type(3) {
+  background:
+    linear-gradient(rgba(244,244,250,.88),rgba(244,244,250,.82)),
+    url("flag-pillars.webp") center/cover no-repeat;
+}
+
+main > .slide:nth-of-type(4) {
+  background:
+    linear-gradient(rgba(32,32,68,.91),rgba(60,59,110,.86)),
+    url("flag-events.webp") center/cover no-repeat;
+}
+
+.cx {
+  background:
+    linear-gradient(rgba(32,32,68,.91),rgba(60,59,110,.86)),
+    url("flag-contact.webp") center/cover no-repeat;
+}
