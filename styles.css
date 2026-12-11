@@ -284,6 +284,7 @@ p {
   overflow:hidden;
 }
 .hc { position:absolute; inset:0; opacity:0; transition:opacity 1s var(--ease); }
+.hc:not(.on) { pointer-events:none; }
 .hc.on { opacity:1; }
 .ph { position:absolute; inset:0; transform:scale(1.035); }
 .hc.on .ph { animation:kb 12s ease-out forwards; }
