@@ -506,6 +506,8 @@ footer .btn { min-height:42px; padding:9px 18px; }
   .ev { margin-bottom:8px }
   .ev div.t { flex-basis:calc(100% - 100px) }
   .ev button { margin-left:96px }
+  .ev-hackathon div.t { flex-basis:calc(100% - 117px) }
+  .ev-hackathon button { margin-left:113px }
   footer { gap:6px;padding:7px 10px }
   footer .btn { min-height:40px;padding:8px 10px;font-size:11px }
   .dots { gap:5px }.dot.on{width:28px}.pp{display:none}
