@@ -138,13 +138,14 @@ http://localhost:8000
 
 ### Frontend
 
-The website is hosted using **GitHub Pages**.
+The original website is hosted on GitHub Pages. This repository is a fork of the original project.
 
-| Resource          | Address                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------ |
-| Live website      | [https://ka-0x.github.io/Space-landing-page/](https://ka-0x.github.io/Space-landing-page/) |
-| GitHub repository | [https://github.com/ka-0x/Space-landing-page](https://github.com/ka-0x/Space-landing-page) |
-| Deployment branch | `main`                                                                                     |
+| Resource | Address |
+|---|---|
+| Live website (original) | https://cordoe.github.io/Space-landing-page/ |
+| Original repository | https://github.com/Cordoe/Space-landing-page |
+| My fork | https://github.com/ka-0x/Space-landing-page |
+| Original deployment branch | `main` |
 
 Changes pushed to the deployment branch are published through GitHub Pages. Deployment may take a few minutes.
 
