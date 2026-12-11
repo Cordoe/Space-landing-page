@@ -75,6 +75,19 @@
   }
 
   window.chat = (open) => setOpen(Boolean(open));
+  window.ask = (question) => {
+    if (typeof question !== "string" || !question.trim()) return;
+
+    setOpen(true);
+    input.value = question;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }, 220);
+    });
+  };
 
   function addLinkGroup(item, label, values) {
   if (!values.length) return;
