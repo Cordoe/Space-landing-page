@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="stars" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M48 25l6.3 13.1 14.4 2-10.4 10.1 2.5 14.3L48 57.8l-12.8 6.7 2.5-14.3-10.4-10.1 14.4-2z" fill="#fff" opacity=".11"/>
+    </pattern>
+  </defs>
+  <g opacity=".22">
+    <rect width="1600" height="900" fill="#F4F4FA"/>
+    <rect width="610" height="485" fill="#3C3B6E"/>
+    <rect y="485" width="1600" height="415" fill="#fff"/>
+    <g fill="#B22234" opacity=".48">
+      <rect y="545" width="1600" height="52"/>
+      <rect y="649" width="1600" height="52"/>
+      <rect y="753" width="1600" height="52"/>
+    </g>
+    <rect width="610" height="485" fill="url(#stars)"/>
+  </g>
+  <filter id="grain">
+    <feTurbulence baseFrequency=".8" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .025 0"/>
+  </filter>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".35"/>
+</svg>
