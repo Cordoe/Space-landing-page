@@ -93,5 +93,22 @@ $('cxForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;le
  location.href='mailto:'+$('cfBranch').value+'?subject='+encodeURIComponent('['+topic+'] Message from the website')+'&body='+encodeURIComponent(body);
  $('cxDone').hidden=false});
 
+// Events poster viewer
+const eventsDialog=$('eventsDialog');
+if(eventsDialog){
+ document.querySelectorAll('[data-event-poster]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   $('eventsDialogImage').src=button.dataset.eventPoster;
+   $('eventsDialogImage').alt=button.dataset.eventTitle+' announcement poster';
+   $('eventsDialogTitle').textContent=button.dataset.eventTitle;
+   eventsDialog.showModal();
+  });
+ });
+ $('eventsDialogClose').addEventListener('click',()=>eventsDialog.close());
+ eventsDialog.addEventListener('click',e=>{
+  if(e.target===eventsDialog)eventsDialog.close();
+ });
+}
+
 render();
 render();

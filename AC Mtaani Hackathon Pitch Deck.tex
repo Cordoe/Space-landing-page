@@ -1,0 +1,391 @@
+% !TeX program = xelatex
+% =====================================================================
+%  AC Mtaani Assist  |  IDEA TO BUILD  |  Group 1 pitch deck
+%  Recommended compiler: XeLaTeX (uses the website's Manrope + DM Sans).
+%  pdfLaTeX also compiles, with Helvetica as the fallback typeface.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{iftex}
+\usepackage{graphicx}
+\providecommand{\enquote}[1]{``#1''}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes.geometric,shapes.symbols,arrows.meta,positioning}
+
+% ---------- Typography ----------
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[scaled=0.92]{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+  \newcommand{\disp}{\sffamily\bfseries}
+  \newcommand{\head}{\sffamily\bfseries}
+  \newcommand{\med}{\sffamily}
+  \newcommand{\tracked}{}
+\else
+  \usepackage{fontspec}
+  \setsansfont{DMSans}[Path=assets/fonts/,Extension=.ttf,
+    UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,
+    ItalicFeatures={FakeSlant=0.18},WordSpace=0.82]
+  \newfontfamily\disp{Manrope-ExtraBold}[Path=assets/fonts/,Extension=.ttf]
+  \newfontfamily\head{Manrope-Bold}[Path=assets/fonts/,Extension=.ttf]
+  \newfontfamily\med{DMSans-Medium}[Path=assets/fonts/,Extension=.ttf,BoldFont=DMSans-Bold,WordSpace=0.82]
+  \newcommand{\tracked}{\addfontfeature{LetterSpace=9}}
+\fi
+
+% TikZ ragged text widens word spaces; restore a natural width.
+\ifPDFTeX\newcommand{\gap}{\spaceskip=.28em\relax}\else\newcommand{\gap}{\spaceskip=.23em\relax}\fi
+
+% ---------- Colour system (website tokens first, event accents second) ----------
+\definecolor{navy}{HTML}{3C3B6E}
+\definecolor{navydeep}{HTML}{202044}
+\definecolor{ink}{HTML}{17172F}
+\definecolor{acred}{HTML}{B22234}
+\definecolor{redbright}{HTML}{D33B50}
+\definecolor{pink}{HTML}{FF9AA7}
+\definecolor{blush}{HTML}{F7E4E7}
+\definecolor{soft}{HTML}{F4F4FA}
+\definecolor{line}{HTML}{DEDEEA}
+\definecolor{muted}{HTML}{5C5B73}
+\definecolor{electric}{HTML}{1F5BFF}
+\definecolor{gold}{HTML}{FFC629}
+
+\hypersetup{colorlinks=false,pdfborder={0 0 0},
+  pdftitle={AC Mtaani Assist - IDEA TO BUILD},pdfauthor={Group 1, American Corner Mtaani}}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+\setbeamertemplate{note page}[plain]
+% To print speaker notes, uncomment ONE line:
+% \setbeameroption{show notes}
+% \setbeameroption{show only notes}
+
+\newcommand{\liveurl}{https://cordoe.github.io/Space-landing-page/}
+\newcommand{\repourl}{https://github.com/Cordoe/Space-landing-page}
+\newcommand{\srcknlsnews}{https://www.knls.ac.ke/wp-content/themes/knls-wordpress-gutenberg-editable/assets/documents/newsletters/october-december-2024-newsletter.pdf}
+\newcommand{\srcknlspage}{https://www.knls.ac.ke/american-corner-programs/}
+\newcommand{\srcspaces}{https://americanspaces.state.gov/wp-content/uploads/sites/292/External-American-Spaces-One-Pager-.pdf}
+\newcommand{\srcllama}{https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast}
+
+% ---------- Layout helpers ----------
+% Slide canvas: 16 x 9 cm, origin top-left, y grows downward.
+\newenvironment{canvas}
+ {\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1cm,y=-1cm,
+    every node/.style={inner sep=0pt,outer sep=0pt}]}
+ {\end{tikzpicture}}
+% \txt{x}{y}{width}{size}{leading}{colour}{content}  (anchored top-left)
+\newcommand{\txt}[7]{\node[anchor=north west,text width={(#3)*1cm},align=left] at (#1,#2)
+  {\fontsize{#4}{#5}\selectfont\color{#6}\hyphenpenalty=10000\exhyphenpenalty=10000\gap #7\par};}
+\newcommand{\bg}[1]{\node[anchor=north west] at (0,0){\includegraphics[width=16cm,height=9cm]{assets/img/#1}};}
+\newcommand{\eyebrow}[4]{% x y colour text
+  \fill[#3] (#1,#2-0.012) rectangle (#1+0.42,#2+0.018);
+  \node[anchor=west] at (#1+0.56,#2){\fontsize{6.2}{7}\selectfont\color{#3}\head\tracked #4};}
+% \shot{x}{y}{width}{file}{radius}  framed screenshot with soft shadow
+\newsavebox{\shotbox}
+\newcommand{\shot}[5]{%
+  \savebox{\shotbox}{\includegraphics[width=#3cm]{assets/img/#4}}%
+  \pgfmathsetmacro{\shh}{(\the\ht\shotbox)/28.45274}%
+  \fill[ink,opacity=.07,rounded corners=#5] (#1+.04,#2+.10) rectangle (#1+#3+.10,#2+\shh+.14);
+  \fill[ink,opacity=.08,rounded corners=#5] (#1+.02,#2+.05) rectangle (#1+#3+.05,#2+\shh+.08);
+  \begin{scope}
+    \clip[rounded corners=#5] (#1,#2) rectangle (#1+#3,#2+\shh);
+    \node[anchor=north west] at (#1,#2){\usebox{\shotbox}};
+  \end{scope}
+  \draw[line,line width=.5pt,rounded corners=#5] (#1,#2) rectangle (#1+#3,#2+\shh);}
+\newcommand{\card}[4]{% x y w h
+  \fill[ink,opacity=.06,rounded corners=5pt] (#1+.03,#2+.08) rectangle (#1+#3+.03,#2+#4+.08);
+  \fill[white,rounded corners=5pt] (#1,#2) rectangle (#1+#3,#2+#4);
+  \draw[line,line width=.5pt,rounded corners=5pt] (#1,#2) rectangle (#1+#3,#2+#4);}
+\newcommand{\darkcard}[4]{%
+  \fill[white,opacity=.07,rounded corners=5pt] (#1,#2) rectangle (#1+#3,#2+#4);
+  \draw[white,opacity=.18,line width=.5pt,rounded corners=5pt] (#1,#2) rectangle (#1+#3,#2+#4);}
+\newcommand{\acstar}[3]{\node[star,star points=5,star point ratio=2.3,fill=#3,minimum size=5pt] at (#1,#2){};}
+\newcommand{\pill}[4]{% x y fill text   (anchor west)
+  \node[anchor=west,fill=#3,rounded corners=4.6pt,inner xsep=5pt,inner ysep=2.6pt] at (#1,#2)
+   {\fontsize{5.8}{6.6}\selectfont\color{white}\head #4};}
+
+% Header: eyebrow, headline, project mark.   \header{eyebrow}{headline}
+\newcommand{\header}[2]{%
+  \eyebrow{0.75}{0.62}{acred}{#1}
+  \txt{0.75}{0.90}{14.5}{17.5}{20}{navy}{\disp #2}
+  \node[anchor=east] at (15.25,0.62){\fontsize{6.2}{7}\selectfont\color{navy}\head AC Mtaani Assist};
+  \node[anchor=east] at (13.12,0.62){\includegraphics[width=.46cm]{assets/img/logo.png}};}
+% Footer: sources on the left, website-style progress dots on the right.  \footer{colour}{n}{sources}
+\newcommand{\footer}[3]{%
+  \node[anchor=west,text width=11.6cm] at (0.75,8.62){\fontsize{4.8}{5.8}\selectfont\color{#1}\gap #3\par};
+  \foreach \i in {1,...,10}{%
+    \pgfmathsetmacro{\dx}{12.9+(\i-1)*0.235+ifthenelse(\i>#2,0.2,0)}
+    \ifnum\i=#2 \fill[acred,rounded corners=1.7pt] (\dx-.06,8.56) rectangle (\dx+.32,8.68);
+    \else \fill[#1,opacity=.35] (\dx,8.62) circle (.055);\fi}}
+
+\newcommand{\archbox}[6]{% x y w h title body
+  \card{#1}{#2}{#3}{#4}
+  \fill[navy,rounded corners=1pt] (#1+.2,#2) rectangle (#1+#3-.2,#2+.07);
+  \txt{#1+.22}{#2+.28}{#3-.35}{8}{9.6}{navy}{\head #5}
+  \txt{#1+.22}{#2+.76}{#3-.35}{6.3}{8.8}{ink}{#6}}
+
+\begin{document}
+\frenchspacing
+
+% =====================================================================
+% 1. COVER
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_cover.jpg}
+  \fill[electric] (0,0) rectangle (5.4,.11); \fill[acred] (5.4,0) rectangle (10.8,.11); \fill[gold] (10.8,0) rectangle (16,.11);
+  \node[anchor=west] at (0.9,0.95){\includegraphics[width=.75cm]{assets/img/logo.png}};
+  \txt{1.85}{0.72}{7}{8}{9.6}{white}{\head American Corner Mtaani\\[-.5pt]{\fontsize{6}{7}\selectfont\med\color{white!75}Kenya National Library Service}}
+  % Event lockup
+  \node[anchor=west,fill=electric,rounded corners=3pt,inner xsep=7pt,inner ysep=4.5pt] (ev) at (0.9,2.12)
+    {\fontsize{12}{13}\selectfont\disp\color{white}IDEA \textcolor{gold}{TO} BUILD};
+  \node[anchor=west] at ($(ev.east)+(.25,0)$){\fontsize{6.2}{7}\selectfont\head\tracked\color{white!80}HACKATHON PITCH DAY};
+  \txt{0.87}{2.78}{13}{37}{39}{white}{\disp AC Mtaani\\Assist}
+  \txt{0.9}{5.55}{12}{15}{18}{pink}{\head Create. Connect. Collaborate.}
+  \txt{0.9}{6.28}{8.4}{8.4}{11.6}{white!85}{A digital front door to American Corner Mtaani:\\a website with an AI-assisted visitor guide.}
+  \draw[white,opacity=.25] (0.9,7.52) -- (15.1,7.52);
+  \txt{0.9}{7.82}{2.6}{6}{8.6}{white!65}{\head\tracked PRESENTED BY}
+  \txt{0.9}{8.16}{2.6}{9}{11}{white}{\head Group 1}
+  \txt{4.6}{7.82}{4}{6}{8.6}{white!65}{\head\tracked PITCH DAY}
+  \txt{4.6}{8.16}{4}{9}{11}{white}{\head 14 December 2026}
+  \txt{9.4}{7.82}{5.8}{6}{8.6}{white!65}{\head\tracked VENUE}
+  \txt{9.4}{8.16}{5.9}{9}{11}{white}{\head KNLS, Upper Hill, Nairobi}
+\end{canvas}
+\note{Good morning. We are Group 1 from American Corner Mtaani. The theme of this hackathon is Idea to Build, so we will take you along exactly that path: the need we saw, the idea, what we built, and what comes next. Our project is AC Mtaani Assist: Create, Connect, Collaborate. (20 seconds)}
+\end{frame}
+
+% =====================================================================
+% 2. CONTEXT
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{THE CONTEXT}{A free space to learn and make, in Upper Hill}
+  \shot{0.75}{1.95}{4.3}{community.jpg}{6pt}
+  \txt{5.55}{2.0}{9.7}{8.6}{12.2}{ink}{\textbf{American Corner Mtaani} opened at KNLS Maktaba Kuu on 4 November 2024, a partnership between the U.S. Embassy and the Kenya National Library Service.\textsuperscript{1}}
+  \foreach \x/\big/\small in {5.55/6th/{American Space in Kenya at its launch\textsuperscript{1}},8.85/\textasciitilde600/{American Spaces locations worldwide\textsuperscript{3}},12.15/\textasciitilde140/{countries in that global network\textsuperscript{3}}}{
+    \card{\x}{3.4}{3.1}{1.6}
+    \txt{\x+.25}{3.62}{2.7}{19}{21}{acred}{\disp\big}
+    \txt{\x+.25}{4.34}{2.65}{6.2}{7.8}{muted}{\small}}
+  \txt{5.55}{5.45}{9}{6.2}{7}{acred}{\head\tracked WHAT THE CORNER OFFERS\textsuperscript{2}}
+  \foreach \x/\y/\t/\d in {5.55/5.9/{EducationUSA advising}/{Guidance on studying in the U.S.},10.5/5.9/{Tech and innovation labs}/{Coding, robotics, entrepreneurship},5.55/6.95/{Information access}/{Internet, books, e-resources},10.5/6.95/{Dialogue and culture}/{Speakers, screenings, career talks}}{
+    \card{\x}{\y}{4.75}{.9}
+    \acstar{\x+.34}{\y+.45}{acred}
+    \txt{\x+.65}{\y+.17}{4}{7.6}{9}{navy}{\head\t}
+    \txt{\x+.65}{\y+.52}{4}{6.2}{7.4}{muted}{\d}}
+  \footer{muted}{2}{\textsuperscript{1}\href{\srcknlsnews}{KNLS Newsletter, Issue 014 (Oct--Dec 2024)} \quad \textsuperscript{2}\href{\srcknlspage}{KNLS, American Corner Programs} \quad \textsuperscript{3}\href{\srcspaces}{U.S. Department of State, American Spaces overview}}
+\end{canvas}
+\note{American Corner Mtaani opened in November 2024 at the Kenya National Library Service, Maktaba Kuu. It is part of the American Spaces network of free cultural and information centres. It offers study advising, technology labs, access to information, and cultural dialogue, all free. So the value is already in the building. Our question was: how easily can someone find it before they arrive? (30 seconds)}
+\end{frame}
+
+% =====================================================================
+% 3. CHALLENGE
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{THE CHALLENGE}{Opportunity starts with being able to find it}
+  \txt{0.75}{1.85}{14.4}{8.6}{12}{ink}{Before a first visit, a young person has practical questions. Every unanswered one is a reason to put the visit off.}
+  \draw[acred,line width=1.2pt,dash pattern=on 3pt off 3pt] (2.4,3.55) -- (13.6,3.55);
+  \foreach \x/\n/\t/\q/\f in {0.75/1/{Hears about it}/{\enquote{What is American Corner Mtaani, and is it for me?}}/{Purpose and audience},4.45/2/{Gets curious}/{\enquote{What can I actually do there?}}/{Pillars, programmes, events},8.15/3/{Plans a visit}/{\enquote{Where is it? When is it open? Does it cost?}}/{Location, hours, entry},11.85/4/{Wants to join}/{\enquote{How do I register, and whom do I contact?}}/{Steps and a named contact}}{
+    \card{\x}{4.05}{3.4}{2.75}
+    \fill[navy] (\x+1.7,3.55) circle (.3); \node at (\x+1.7,3.55){\fontsize{8}{9}\selectfont\color{white}\disp\n};
+    \txt{\x+.25}{4.35}{2.95}{8.8}{10.4}{navy}{\head\t}
+    \txt{\x+.25}{4.92}{2.95}{7.2}{9.6}{ink}{\q}
+    \draw[line] (\x+.25,6.02) -- (\x+3.15,6.02);
+    \txt{\x+.25}{6.2}{3}{6}{7.4}{acred}{\med Needs: \f}}
+  \fill[navy,rounded corners=5pt] (0.75,7.2) rectangle (15.25,8.15);
+  \acstar{1.2}{7.675}{gold}
+  \txt{1.6}{7.47}{13.4}{8.4}{10.6}{white}{\textbf{The opportunity:} one clear, always-available place where each of these questions can be browsed or simply asked.}
+  \footer{muted}{3}{Illustrative visitor journey based on the information needs the website addresses. It is our design premise, not the result of a visitor survey.}
+\end{canvas}
+\note{Picture a student who hears about the Corner. They want to know what it is, what they can do there, when it is open, and how to join. If they cannot answer those quickly, they may simply not come. We want to be clear: this is our design premise, not a survey we ran. But each of these is a practical question a first-time visitor has to answer. (30 seconds)}
+\end{frame}
+
+% =====================================================================
+% 4. SOLUTION
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_dark.jpg}
+  \eyebrow{0.75}{0.62}{pink}{OUR IDEA BECOMES A SOLUTION}
+  \txt{0.75}{0.90}{14.5}{19}{22}{white}{\disp One digital front door. Two ways in.}
+  \txt{0.75}{1.9}{13.5}{9}{12.4}{white!85}{\textbf{AC Mtaani Assist} pairs the Corner's website with an AI-assisted guide, so visitors can browse at their own pace or just ask.}
+  \darkcard{0.75}{3.0}{5.35}{3.65}
+  \txt{1.1}{3.3}{4.6}{6.2}{7}{pink}{\head\tracked WAY IN 1}
+  \txt{1.1}{3.7}{4.6}{15}{17}{white}{\disp Browse}
+  \txt{1.1}{4.45}{4.6}{7.6}{10.6}{white!85}{Six sections in one guided page}
+  \foreach \y/\t in {5.0/{Home and About},5.38/{Five core pillars},5.76/{Events},6.14/{Visit and Contact}}{
+    \acstar{1.22}{\y+.12}{pink}\txt{1.52}{\y}{4.3}{7}{8.4}{white}{\med\t}}
+  \darkcard{9.9}{3.0}{5.35}{3.65}
+  \txt{10.25}{3.3}{4.6}{6.2}{7}{pink}{\head\tracked WAY IN 2}
+  \txt{10.25}{3.7}{4.6}{15}{17}{white}{\disp Ask}
+  \txt{10.25}{4.45}{4.6}{7.6}{10.6}{white!85}{A chat guide on every section}
+  \foreach \y/\t in {5.0/{Type a question in your own words},5.38/{Start from a suggested question},5.76/{Follow up in the same chat},6.14/{See the sources behind answers}}{
+    \acstar{10.37}{\y+.12}{pink}\txt{10.67}{\y}{4.4}{7}{8.4}{white}{\med\t}}
+  % bridge
+  \fill[white] (8,4.82) circle (1.32);
+  \draw[acred,line width=1.6pt] (8,4.82) circle (1.32);
+  \node[align=center] at (8,4.82){\includegraphics[width=.8cm]{assets/img/logo.png}\\[2pt]\fontsize{8}{9.4}\selectfont\color{navy}\disp AC Mtaani\\\fontsize{8}{9.4}\selectfont\color{navy}\disp Assist};
+  \draw[-{Stealth[length=5pt]},pink,line width=1.2pt] (6.1,4.82) -- (6.62,4.82);
+  \draw[-{Stealth[length=5pt]},pink,line width=1.2pt] (9.9,4.82) -- (9.38,4.82);
+  \fill[white,rounded corners=5pt] (0.75,7.1) rectangle (15.25,8.05);
+  \txt{1.15}{7.37}{13.9}{8.2}{10.4}{navy}{\textbf{The bridge between them:} \enquote{Ask about this} and \enquote{How to register} buttons carry a ready-written question into the chat.}
+  \footer{white}{4}{Source: \href{\repourl}{project source code (index.html, main.js, chatbot.js)}.}
+\end{canvas}
+\note{Our solution is AC Mtaani Assist. It gives visitors two ways in. They can browse a clean six-section website, or they can ask the guide. The two are connected: a button on a pillar or an event opens the chat with the question already written, and the visitor just presses send. (30 seconds)}
+\end{frame}
+
+% =====================================================================
+% 5. PRODUCT
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{THE PRODUCT}{Built, and recognisably Mtaani}
+  \shot{0.75}{1.9}{8.55}{home.png}{5pt}
+  \shot{7.72}{2.55}{2.45}{chat.png}{5pt}
+  \txt{0.75}{6.9}{6.8}{7.6}{9.6}{navy}{\head Landing page and navigation}
+  \txt{0.75}{7.3}{6.7}{6.4}{8.6}{muted}{A photo-led welcome, six-section menu, and a chat launcher within reach.}
+  \txt{7.72}{6.9}{2.8}{7.6}{9.6}{navy}{\head AI-assisted guide}
+  \txt{7.72}{7.3}{2.5}{6.4}{8.6}{muted}{Clearly labelled as AI, not live staff.}
+  \shot{10.75}{1.9}{4.5}{pillars.png}{4pt}
+  \txt{10.75}{4.03}{4.5}{6.4}{8}{navy}{\textbf{Programmes:} five pillars to ask about}
+  \shot{10.75}{4.45}{4.5}{visit_card.png}{4pt}
+  \txt{10.75}{6.71}{4.5}{6.4}{8}{navy}{\textbf{Visit:} hours, address, open status}
+  \shot{10.75}{7.1}{2.25}{contact_quick.png}{3pt}
+  \txt{13.2}{7.18}{2.1}{6.4}{8}{navy}{\textbf{Contact:} call, email, social, WhatsApp}
+  \footer{muted}{5}{Screenshots rendered on 12 Dec 2026 from the \href{\repourl}{repository source}. Visit the \href{\liveurl}{live website}.}
+\end{canvas}
+\note{This is the real product, not a mock-up. The landing page shows the space immediately. Pillars explains the five areas of work. The Visit section gives hours, address, directions and whether the Corner is open now. Contact offers phone, email, social media and WhatsApp. And the guide is clearly labelled as AI. If there is time, this is the moment for a live demo. (40 seconds)}
+\end{frame}
+
+% =====================================================================
+% 6. VISITOR EXPERIENCE
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{THE VISITOR EXPERIENCE}{From curious to connected}
+  \draw[navy,line width=1pt] (2.0,2.3) -- (14.0,2.3);
+  \foreach \x/\n/\t/\d in {0.75/1/Discover/{Land on the home page and see what the Corner is.},3.69/2/Explore/{Move through pillars and events by menu, buttons, keys or swipe.},6.63/3/Ask/{Tap a question button, or type. The visitor presses send.},9.57/4/{Find out}/{The guide replies and shows the related sources.},12.51/5/Connect/{Call, email, WhatsApp, get directions or draft a message.}}{
+    \fill[acred] (\x+1.37,2.3) circle (.32); \node at (\x+1.37,2.3){\fontsize{8.4}{9}\selectfont\color{white}\disp\n};
+    \card{\x}{2.95}{2.74}{2.25}
+    \txt{\x+.2}{3.2}{2.4}{10}{12}{navy}{\disp\t}
+    \txt{\x+.2}{3.85}{2.4}{6.6}{9}{ink}{\d}}
+  \IfFileExists{assets/img/chat_answer.png}{%
+    \shot{0.75}{5.55}{5.2}{pillars.png}{4pt}
+    \shot{7.0}{5.4}{1.62}{chat_answer.png}{4pt}
+  }{%
+    \shot{0.75}{5.55}{5.2}{pillars.png}{4pt}
+    % crop of the chat composer with the pre-filled question
+    \begin{scope}
+      \clip[rounded corners=4pt] (6.45,6.05) rectangle (9.85,7.62);
+      \node[anchor=south west] at (6.45,7.62){\includegraphics[width=3.4cm]{assets/img/chat_ask.png}};
+    \end{scope}
+    \draw[line,line width=.6pt,rounded corners=4pt] (6.45,6.05) rectangle (9.85,7.62);
+    \txt{6.45}{7.82}{3.4}{5.8}{7}{muted}{A pillar button has filled in the question.}
+  }
+  \shot{10.35}{5.55}{4.9}{contact_quick.png}{4pt}
+  \footer{muted}{6}{Steps reflect the implemented interface. The message form opens the visitor's own email app; the site does not send or store it.}
+\end{canvas}
+\note{Here is the journey. Discover the Corner on the home page. Explore the sections. Ask, either by tapping a question button or typing. Find out: the guide answers and lists its sources. Then connect with a real person by phone, email, WhatsApp, or by visiting. The goal of the guide is not to replace the team. It is to get people to the team better informed. (35 seconds)}
+\end{frame}
+
+% =====================================================================
+% 7. TECHNOLOGY
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{TECHNOLOGY}{Lightweight front end, guarded AI back end}
+  \archbox{0.75}{2.35}{3.25}{2.85}{1. Visitor's browser}{Phone, tablet or desktop.\\[2pt]Responsive layout, keyboard and swipe navigation, reduced-motion support.}
+  \archbox{4.55}{2.35}{3.25}{2.85}{2. GitHub Pages}{Static HTML, CSS and JavaScript. No build step.\\[2pt]Includes the chat interface and the six-space Kenya directory.}
+  \archbox{8.35}{2.35}{3.25}{2.85}{3. Worker}{Cloudflare Worker: receives the question.\\[2pt]Checks the site's origin and message limits, rate-limits, and picks relevant knowledge.}
+  \archbox{12.15}{2.35}{3.1}{2.85}{4. Workers AI}{Llama 3.3 70B (fp8, fast).\textsuperscript{5}\\[2pt]Writes a short reply from the question, chat history and excerpts.}
+  \foreach \x in {4.02,7.82,11.62}{\draw[-{Stealth[length=5pt]},acred,line width=1.3pt] (\x,3.75) -- (\x+.5,3.75);}
+  % knowledge
+  \fill[navydeep,rounded corners=5pt] (6.3,5.85) rectangle (11.6,7.0);
+  \txt{6.55}{6.05}{4.9}{7.8}{9.4}{white}{\head Curated knowledge: 16 entries}
+  \txt{6.55}{6.52}{4.9}{6.2}{7.6}{white!80}{Website content and the Corner's operating procedure}
+  \draw[-{Stealth[length=5pt]},navydeep,line width=1.2pt] (9.6,5.85) -- (9.6,5.28);
+  \txt{9.8}{5.42}{5}{6}{7}{muted}{keyword + synonym match, top 5}
+  \txt{0.75}{5.55}{5.1}{6.2}{7}{acred}{\head\tracked SAFEGUARDS IN THE CODE\textsuperscript{4}}
+  \foreach \y/\t in {5.96/{No AI key in the browser},6.36/{Site and Worker code store no chats},6.76/{Sources treated as data, not orders},7.16/{Told not to invent local facts}}{
+    \acstar{0.87}{\y+.11}{acred}\txt{1.15}{\y}{4.9}{7}{8.4}{ink}{\t}}
+  \fill[blush,rounded corners=5pt] (6.3,7.3) rectangle (15.25,8.2);
+  \txt{6.55}{7.45}{8.5}{6.4}{8.4}{ink}{\textbf{Also used:} Google Fonts, an embedded Google Map, Git and GitHub. Limits: 12-message history; 8 requests a minute per address (best effort).}
+  \footer{muted}{7}{\textsuperscript{4}\href{\repourl}{Source: chatbot/worker/src/index.js and README}. \quad \textsuperscript{5}\href{\srcllama}{Cloudflare Workers AI model documentation}. Built with Llama.}
+\end{canvas}
+\note{The front end is plain HTML, CSS and JavaScript on GitHub Pages, so it is inexpensive to host and simple to maintain. When someone asks a question, a Cloudflare Worker checks the request, searches sixteen curated knowledge entries, and sends the best five to a Llama 3.3 model on Workers AI. The AI key never reaches the browser. One honest note: these safeguards reduce errors but cannot guarantee every answer, so important details should be confirmed with the team. (45 seconds)}
+\end{frame}
+
+% =====================================================================
+% 8. VALUE
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{VALUE AND IMPACT}{Useful on day one, measurable next}
+  \shot{12.75}{1.85}{2.5}{mobile.png}{9pt}
+  \txt{1.0}{1.95}{3}{5.8}{7}{muted}{\head\tracked WHO BENEFITS}
+  \txt{4.0}{1.95}{3.8}{5.8}{7}{muted}{\head\tracked WHAT IS BUILT}
+  \txt{8.15}{1.95}{4}{5.8}{7}{acred}{\head\tracked POTENTIAL BENEFIT}
+  \foreach \y/\who/\built/\gain in {2.3/{Visitors}/{Hours, address, directions and chat}/{Fewer unknowns before a first visit},3.4/{Young learners}/{Pillars, events and registration questions}/{Easier discovery of programmes},4.5/{The Corner team}/{Common questions answered online}/{More time for in-person support},5.6/{KNLS and the U.S. Embassy}/{A branded, mobile-ready presence}/{Greater digital visibility}}{
+    \card{0.75}{\y}{11.55}{.94}
+    \txt{1.0}{\y+.3}{2.9}{7.8}{9.2}{navy}{\head\who}
+    \txt{4.0}{\y+.2}{3.7}{6.8}{8.6}{ink}{\built}
+    \draw[-{Stealth[length=4pt]},acred,line width=1pt] (7.55,\y+.47) -- (7.95,\y+.47);
+    \txt{8.15}{\y+.2}{3.95}{7.4}{8.8}{ink}{\med\gain}}
+  \fill[navy,rounded corners=5pt] (0.75,6.85) rectangle (12.3,8.15);
+  \txt{1.05}{7.05}{11}{6.2}{7}{gold}{\head\tracked HOW WE WOULD PROVE IT (NOT YET MEASURED)}
+  \txt{1.05}{7.47}{11.1}{6.8}{9}{white}{Ask at sign-in how visitors heard of us \textbullet{} Tally repeat front-desk questions \textbullet{} Test guide answers against a checked question list}
+  \footer{muted}{8}{Benefits shown are expected, not proven outcomes. No usage, traffic or impact figures are claimed.}
+\end{canvas}
+\note{We are careful here. These are potential benefits, not proven results. Visitors get practical details before travelling. Learners can discover programmes. The team may spend less time on repeat questions. And the partners gain a mobile-ready presence. To prove it, we would ask at sign-in how people heard of us, tally repeat questions, and test the guide's answers against a checked list. (35 seconds)}
+\end{frame}
+
+% =====================================================================
+% 9. ROADMAP
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_light.jpg}
+  \header{WHAT COMES NEXT}{A working foundation, with a clear path forward}
+  \draw[line,line width=2pt] (0.75,2.2) -- (15.25,2.2);
+  \draw[acred,line width=2pt] (0.75,2.2) -- (5.4,2.2);
+  \foreach \x/\c/\lab/\sub in {0.75/acred/{LIVE TODAY}/{Existing functionality},5.7/electric/{NEXT}/{Strengthen what is built},10.65/navy/{LATER}/{Opportunities to explore}}{
+    \fill[\c] (\x+.3,2.2) circle (.17); \draw[white,line width=1.2pt] (\x+.3,2.2) circle (.17);
+    \card{\x}{2.65}{4.6}{5.45}
+    \pill{\x+.3}{3.12}{\c}{\lab}
+    \txt{\x+.3}{3.55}{4.1}{7.8}{9.4}{navy}{\head\sub}}
+  \foreach \y/\t in {4.2/{Six-section responsive website},4.95/{AI-assisted guide with sources},5.7/{Hours, map and open status},6.45/{Directory of six Kenyan spaces},7.2/{Email-draft contact form}}{
+    \acstar{1.17}{\y+.13}{acred}\txt{1.45}{\y}{3.7}{7}{8.8}{ink}{\t}}
+  \foreach \y/\t in {4.2/{Keep events current from one simple list},4.95/{Named owner to review the guide's knowledge},5.7/{Accuracy testing of answers},6.45/{Accessibility audit and fixes},7.2/{Polish contact links and content}}{
+    \acstar{6.12}{\y+.13}{electric}\txt{6.4}{\y}{3.7}{7}{8.8}{ink}{\t}}
+  \foreach \y/\t in {4.2/{Kiswahili support in the guide},4.95/{Online activity request form},5.7/{Event registration with confirmations},6.45/{Privacy-friendly usage insights},7.2/{Tailored guides for other American Spaces}}{
+    \acstar{11.07}{\y+.13}{navy}\txt{11.35}{\y}{3.7}{7}{8.8}{ink}{\t}}
+  \footer{muted}{9}{\enquote{Next} and \enquote{Later} items are proposals by Group 1. They are not implemented or committed by any partner.}
+\end{canvas}
+\note{Today we have a working website and guide. Next, we would strengthen it: keep events current, give someone ownership of the guide's knowledge, test answers, check accessibility, and polish details. Later, we would explore Kiswahili, online activity requests, event registration, and versions for other American Spaces. These are proposals, not promises from any partner. (35 seconds)}
+\end{frame}
+
+% =====================================================================
+% 10. CLOSE
+\begin{frame}[plain]
+\begin{canvas}
+  \bg{bg_dark.jpg}
+  \fill[electric] (0,0) rectangle (5.4,.11); \fill[acred] (5.4,0) rectangle (10.8,.11); \fill[gold] (10.8,0) rectangle (16,.11);
+  \eyebrow{0.75}{0.68}{pink}{GROUP 1: FROM IDEA TO BUILD}
+  \txt{0.75}{1.05}{10.5}{18}{22}{white}{\disp Every visit starts with a question.\\Now there is a place to ask it.}
+  \txt{0.75}{3.15}{10}{10}{12}{pink}{\head AC Mtaani Assist \textbullet{} Create. Connect. Collaborate.}
+  \foreach \x/\y/\n/\e in {0.75/4.1/Benta/dbfbenta@gmail.com,5.95/4.1/Frank/frankie.ka0x@gmail.com,0.75/5.55/Lydia/abihalozenja@gmail.com,5.95/5.55/Vika/greenarchade@gmail.com}{
+    \darkcard{\x}{\y}{4.95}{1.2}
+    \txt{\x+.3}{\y+.22}{4.4}{11}{13}{white}{\disp\n}
+    \txt{\x+.3}{\y+.74}{4.5}{7.4}{9}{white!85}{\href{mailto:\e}{\e}}}
+  \fill[white,rounded corners=7pt] (11.5,1.05) rectangle (15.25,6.75);
+  \node at (13.375,2.85){\href{\liveurl}{\includegraphics[width=3.1cm]{assets/img/qr_live.png}}};
+  \node at (13.375,4.72){\fontsize{8.6}{10}\selectfont\color{navy}\disp Scan to try it};
+  \node at (13.375,5.45){\fontsize{5.2}{7}\selectfont\color{muted}\href{\liveurl}{cordoe.github.io/Space-landing-page}};
+  \node[anchor=center,fill=acred,rounded corners=6pt,inner xsep=8pt,inner ysep=4pt] at (13.375,6.27)
+    {\href{\liveurl}{\fontsize{6.6}{8}\selectfont\head\color{white}Open the live website}};
+  \draw[white,opacity=.22] (0.75,7.3) -- (15.25,7.3);
+  \node[anchor=west,fill=electric,rounded corners=3pt,inner xsep=6pt,inner ysep=3.5pt] at (0.75,7.78)
+    {\fontsize{9}{10}\selectfont\disp\color{white}IDEA \textcolor{gold}{TO} BUILD};
+  \txt{4.3}{7.66}{6}{7}{8.6}{white!80}{American Corner Mtaani \textbullet{} 14 December 2026}
+  \node[anchor=east] at (15.25,7.78){\fontsize{7}{8}\selectfont\color{white}\href{\repourl}{github.com/Cordoe/Space-landing-page}};
+  \footer{white}{10}{Thank you. We welcome your questions.}
+\end{canvas}
+\note{We started with an idea: make the Corner easier to discover. We built a website and a guide that answers questions. Every visit starts with a question, and now there is a place to ask it. We are Benta, Frank, Lydia and Vika. Scan the code to try it. Thank you, and we welcome your questions. (20 seconds)}
+\end{frame}
+
+\end{document}
