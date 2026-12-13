@@ -4,7 +4,7 @@
 
 *A digital gateway to learning, innovation, creativity, and collaboration.*
 
-**[Visit the Live Website](https://ka-0x.github.io/Space-landing-page/)** · **[View GitHub Repository](https://github.com/ka-0x/Space-landing-page)** . **[View Hackathon Pitch Deck](https://drive.google.com/drive/folders/1wopIMfjMsQ40po7bKKH5dxjavcT9sVxV?usp=drive_link)**
+**[Visit the Live Website](https://ka-0x.github.io/Space-landing-page/)** · **[View GitHub Repository](https://github.com/ka-0x/Space-landing-page)** · **[View Hackathon Pitch Deck](https://drive.google.com/drive/folders/1wopIMfjMsQ40po7bKKH5dxjavcT9sVxV?usp=drive_link)**
 
 ---
 
