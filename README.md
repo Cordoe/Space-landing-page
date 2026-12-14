@@ -4,7 +4,7 @@
 
 *A digital gateway to learning, innovation, creativity, and collaboration.*
 
-**[Visit the Live Website](https://ka-0x.github.io/Space-landing-page/)** · **[View GitHub Repository](https://github.com/ka-0x/Space-landing-page)** · **[View Hackathon Pitch Deck](https://drive.google.com/drive/folders/1wopIMfjMsQ40po7bKKH5dxjavcT9sVxV?usp=drive_link)**
+**[Visit the Live Website](https://ka-0x.github.io/Space-landing-page/)** · **[View GitHub Repository](https://github.com/ka-0x/Space-landing-page)** · **[View Hackathon Pitch Deck](https://canva.link/3xmbc64qspt91u1)**
 
 ---
 
@@ -16,8 +16,8 @@ The partnership connects the community with global opportunities, educational re
 
 The Corner is guided by three core pillars:
 
-- **Create** — Encouraging creativity, innovation, and hands-on exploration.
 - **Connect** — Bringing people together through communities, networks, and opportunities.
+- **Create** — Encouraging creativity, innovation, and hands-on exploration.
 - **Collaborate** — Supporting shared learning, projects, and meaningful partnerships.
 
 ## About the Project
